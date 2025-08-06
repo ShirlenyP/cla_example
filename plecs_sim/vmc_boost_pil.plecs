@@ -1,5 +1,5 @@
 Plecs {
-  Name          "vmc_boost_new"
+  Name          "vmc_buck_pil"
   Version       "4.9"
   CircuitModel  "ContStateSpace"
   StartTime     "0.0"
@@ -53,22 +53,22 @@ Plecs {
   ScriptsDialogGeometry ""
   ScriptsDialogSplitterPos "0"
   Schematic {
-    Location      [0, 27; 1366, 689]
-    ZoomFactor    1.14436
-    SliderPosition [0, 0]
+    Location      [0, 23; 1366, 685]
+    ZoomFactor    1.30957
+    SliderPosition [541, 93]
     ShowBrowser   off
     BrowserWidth  100
     Component {
       Type          CScript
-      Name          "C-Script"
+      Name          "C-Script1"
       Show          on
-      Position      [625, 435]
+      Position      [1145, 465]
       Direction     down
       Flipped       off
       LabelPosition north
       Parameter {
         Variable      "DialogGeometry"
-        Value         "[109 149 505 321]"
+        Value         "[730 135 505 321]"
         Show          off
       }
       Parameter {
@@ -103,7 +103,7 @@ Plecs {
       }
       Parameter {
         Variable      "Ts"
-        Value         "1/10e3"
+        Value         "1/20e3"
         Show          off
       }
       Parameter {
@@ -140,18 +140,17 @@ Plecs {
         Variable      "Declarations"
         Value         "#include <math.h>\n"
 "\n"
-"//#define B0 0.0105325\n"
-"//#define B1 -0.0094675\n"
-"#define B0 0.000532715f\n"
-"#define B1 0.000532715f\n"
-"#define B2 0\n"
-"#define A1 -1.000000\n"
-"#define A2 0\n"
+"\n"
+"#define B0 0.001266f\n"
+"#define B1 -0.000734f\n"
+"#define B2 0.0f\n"
+"#define A1 -1.000000f\n"
+"#define A2 0.0f\n"
 "\n"
 "\n"
 "#define REF 30\n"
-"#define UL 1\n"
-"#define LL 0\n"
+"#define UL 0.95\n"
+"#define LL 0.05\n"
 "\n"
 "\n"
 "float x[3]={0};\n"
@@ -210,16 +209,16 @@ Plecs {
       Type          Comparator
       Name          "Comparator1"
       Show          on
-      Position      [515, 440]
+      Position      [1035, 470]
       Direction     right
       Flipped       on
       LabelPosition south
     }
     Component {
       Type          TriangleGenerator
-      Name          "Triangular Wave"
+      Name          "Triangular Wave1"
       Show          on
-      Position      [610, 485]
+      Position      [1130, 515]
       Direction     right
       Flipped       on
       LabelPosition south
@@ -235,7 +234,7 @@ Plecs {
       }
       Parameter {
         Variable      "f"
-        Value         "10e3"
+        Value         "20e3"
         Show          on
       }
       Parameter {
@@ -253,7 +252,7 @@ Plecs {
       Type          Scope
       Name          "Scope2"
       Show          on
-      Position      [810, 270]
+      Position      [1390, 305]
       Direction     up
       Flipped       off
       LabelPosition south
@@ -310,21 +309,21 @@ Plecs {
       Type          ZeroOrderHold
       Name          "Zero-Order\nHold1"
       Show          on
-      Position      [710, 335]
+      Position      [1245, 395]
       Direction     down
       Flipped       off
       LabelPosition west
       Parameter {
         Variable      "Ts"
-        Value         "0.0001"
+        Value         "1/20e3"
         Show          off
       }
     }
     Component {
       Type          Mosfet
-      Name          "FET1"
+      Name          "FET2"
       Show          on
-      Position      [250, 185]
+      Position      [785, 305]
       Direction     down
       Flipped       off
       LabelPosition west
@@ -356,9 +355,9 @@ Plecs {
     }
     Component {
       Type          Inductor
-      Name          "L1"
+      Name          "L2"
       Show          on
-      Position      [195, 160]
+      Position      [730, 265]
       Direction     left
       Flipped       off
       LabelPosition north
@@ -375,9 +374,9 @@ Plecs {
     }
     Component {
       Type          Capacitor
-      Name          "C1"
+      Name          "C2"
       Show          on
-      Position      [380, 180]
+      Position      [915, 305]
       Direction     down
       Flipped       on
       LabelPosition west
@@ -394,9 +393,9 @@ Plecs {
     }
     Component {
       Type          Resistor
-      Name          "R1"
+      Name          "R2"
       Show          on
-      Position      [430, 185]
+      Position      [965, 305]
       Direction     up
       Flipped       off
       LabelPosition east
@@ -408,9 +407,9 @@ Plecs {
     }
     Component {
       Type          Diode
-      Name          "D1"
+      Name          "D2"
       Show          on
-      Position      [320, 160]
+      Position      [855, 265]
       Direction     left
       Flipped       off
       LabelPosition south
@@ -452,18 +451,18 @@ Plecs {
     }
     Component {
       Type          Voltmeter
-      Name          "Vm1"
+      Name          "Vm2"
       Show          on
-      Position      [500, 190]
+      Position      [1055, 305]
       Direction     up
       Flipped       off
       LabelPosition westSouthwest
     }
     Component {
       Type          Step
-      Name          "Step"
+      Name          "Step1"
       Show          on
-      Position      [95, 195]
+      Position      [625, 305]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -490,9 +489,9 @@ Plecs {
     }
     Component {
       Type          VoltageSource
-      Name          "V"
+      Name          "V1"
       Show          on
-      Position      [150, 195]
+      Position      [685, 305]
       Direction     down
       Flipped       on
       LabelPosition east
@@ -507,11 +506,75 @@ Plecs {
         Show          off
       }
     }
+    Component {
+      Type          ToFile
+      Name          "To File"
+      Show          off
+      Position      [1420, 240]
+      Direction     right
+      Flipped       off
+      LabelPosition north
+      Parameter {
+        Variable      "Filename"
+        Value         "V_out"
+        Show          off
+        Evaluate      off
+      }
+      Parameter {
+        Variable      "FileType"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "WriteSignalNames"
+        Value         "2"
+        Show          off
+      }
+      Parameter {
+        Variable      "SampleTime"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          SignalMux
+      Name          "Mux"
+      Show          off
+      Position      [1330, 310]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Width"
+        Value         "2"
+        Show          off
+      }
+    }
+    Component {
+      Type          Constant
+      Name          "Constant"
+      Show          on
+      Position      [1300, 335]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Frame         [-10, -10; 10, 10]
+      Parameter {
+        Variable      "Value"
+        Value         "30"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataType"
+        Value         "10"
+        Show          off
+      }
+    }
     Connection {
       Type          Signal
-      SrcComponent  "Triangular Wave"
+      SrcComponent  "Triangular Wave1"
       SrcTerminal   1
-      Points        [555, 485; 555, 445]
+      Points        [1075, 515; 1075, 475]
       DstComponent  "Comparator1"
       DstTerminal   2
     }
@@ -519,94 +582,95 @@ Plecs {
       Type          Signal
       SrcComponent  "Zero-Order\nHold1"
       SrcTerminal   2
-      Points        [710, 435]
-      DstComponent  "C-Script"
+      Points        [1245, 465]
+      DstComponent  "C-Script1"
       DstTerminal   1
     }
     Connection {
       Type          Signal
-      SrcComponent  "C-Script"
+      SrcComponent  "C-Script1"
       SrcTerminal   2
       DstComponent  "Comparator1"
       DstTerminal   1
     }
     Connection {
       Type          Wire
-      SrcComponent  "C1"
+      SrcComponent  "C2"
       SrcTerminal   2
-      Points        [380, 215]
+      Points        [915, 340]
       Branch {
-        Points        [250, 215]
+        Points        [785, 340]
         Branch {
-          DstComponent  "V"
+          Points        [685, 340]
+          DstComponent  "V1"
           DstTerminal   2
         }
         Branch {
-          DstComponent  "FET1"
+          DstComponent  "FET2"
           DstTerminal   1
         }
       }
       Branch {
-        Points        [430, 215]
+        Points        [965, 340]
         Branch {
-          DstComponent  "R1"
+          DstComponent  "R2"
           DstTerminal   2
         }
         Branch {
-          Points        [500, 215]
-          DstComponent  "Vm1"
+          Points        [1055, 340]
+          DstComponent  "Vm2"
           DstTerminal   2
         }
       }
     }
     Connection {
       Type          Wire
-      SrcComponent  "R1"
+      SrcComponent  "R2"
       SrcTerminal   1
-      Points        [430, 160]
+      Points        [965, 265]
       Branch {
-        Points        [380, 160]
+        Points        [915, 265]
         Branch {
-          DstComponent  "C1"
+          DstComponent  "C2"
           DstTerminal   1
         }
         Branch {
-          DstComponent  "D1"
+          DstComponent  "D2"
           DstTerminal   2
         }
       }
       Branch {
-        Points        [500, 160]
-        DstComponent  "Vm1"
+        Points        [1055, 265]
+        DstComponent  "Vm2"
         DstTerminal   1
       }
     }
     Connection {
       Type          Signal
-      SrcComponent  "Step"
+      SrcComponent  "Step1"
       SrcTerminal   1
-      DstComponent  "V"
+      DstComponent  "V1"
       DstTerminal   3
     }
     Connection {
       Type          Wire
-      SrcComponent  "V"
+      SrcComponent  "V1"
       SrcTerminal   1
-      Points        [150, 160]
-      DstComponent  "L1"
+      Points        [685, 265]
+      DstComponent  "L2"
       DstTerminal   1
     }
     Connection {
       Type          Wire
-      SrcComponent  "D1"
+      SrcComponent  "D2"
       SrcTerminal   1
-      Points        [250, 160]
+      Points        [785, 265]
       Branch {
-        DstComponent  "L1"
+        DstComponent  "L2"
         DstTerminal   2
       }
       Branch {
-        DstComponent  "FET1"
+        DstComponent  "FET2"
         DstTerminal   2
       }
     }
@@ -614,21 +678,43 @@ Plecs {
       Type          Signal
       SrcComponent  "Comparator1"
       SrcTerminal   3
-      Points        [445, 440; 445, 360; 490, 360; 490, 255; 285, 255]
-      DstComponent  "FET1"
+      Points        [820, 470]
+      DstComponent  "FET2"
       DstTerminal   3
     }
     Connection {
       Type          Signal
-      SrcComponent  "Vm1"
+      SrcComponent  "Vm2"
       SrcTerminal   3
-      Points        [635, 190; 635, 265; 660, 265; 660, 260; 710, 260; 710, 270]
+      Points        [1245, 305]
       Branch {
         DstComponent  "Zero-Order\nHold1"
         DstTerminal   1
       }
       Branch {
+        DstComponent  "Mux"
+        DstTerminal   2
+      }
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Constant"
+      SrcTerminal   1
+      DstComponent  "Mux"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Mux"
+      SrcTerminal   1
+      Points        [1350, 310; 1350, 305]
+      Branch {
         DstComponent  "Scope2"
+        DstTerminal   1
+      }
+      Branch {
+        Points        [1350, 240]
+        DstComponent  "To File"
         DstTerminal   1
       }
     }
